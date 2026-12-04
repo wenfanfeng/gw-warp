@@ -1,0 +1,102 @@
+{
+  "schema": "native-p0-event-audit-v1",
+  "selected_count": 13571,
+  "parent_count": 75702,
+  "source_id_order_sha256": "62fab5c46b18832895a4a8e046c4618273519c027d473c93f6668b112705aff0",
+  "event_design": {
+    "scrambles": 8,
+    "nodes_per_scramble": 128
+  },
+  "payload_config_fingerprint": "a35d05a45a810a1e9db7a3f47e05729c5e20b005a6cd99792c135118550eb82d",
+  "source_config": {
+    "spatial_model": {
+      "sun_position_kpc": [
+        -8.178,
+        0.0,
+        0.025
+      ],
+      "radial_scale_length_kpc": 2.5,
+      "R_max_kpc": 20.0,
+      "vertical_profile": "sech2",
+      "fiducial_warp": "uppal2024_old_rc",
+      "fiducial_flare": "uppal2024_polynomial",
+      "vertical_transform": {
+        "method": "quantile",
+        "quantile_assignment": "randomized_within_R_age",
+        "target_profile": "sech2",
+        "use_age_bins": true,
+        "R_bins_kpc": [
+          0,
+          4,
+          6,
+          7.4,
+          9,
+          11,
+          13,
+          15,
+          17.5,
+          20
+        ],
+        "age_bins_Gyr": [
+          0,
+          4,
+          8,
+          15
+        ],
+        "phi_bins": 12,
+        "min_bin_size": 50,
+        "min_midplane_bin_size": 50,
+        "min_quantile_bin_size": 50,
+        "fallback_h_kpc": 0.35,
+        "formal_scheme": "randomized_R_age_rank_quantile_static_warp_flare_v4",
+        "closure_check": {
+          "strict": true,
+          "max_abs_age_height_correlation": 0.05
+        },
+        "quantile_clip": 1e-06,
+        "min_target_h_kpc": 0.001,
+        "max_target_h_kpc": 3.5,
+        "max_abs_Z_new_kpc": 30.0
+      },
+      "warp_domain": {
+        "R_min_kpc": 0.0,
+        "R_max_kpc": 20.0,
+        "outside_domain": "error"
+      }
+    },
+    "inference": {
+      "coordinate_marginalization": {
+        "distance_bounds_kpc": [
+          0.0001,
+          500.0
+        ],
+        "parent_prior": {
+          "enabled": true,
+          "strict": true,
+          "R_bins_kpc": [
+            0,
+            4,
+            6,
+            7.4,
+            9,
+            11,
+            13,
+            15,
+            16
+          ],
+          "phi_bins": 24,
+          "frequency_quantile_bins": 4,
+          "chirp_mass_quantile_bins": 3,
+          "shrinkage_count": 200,
+          "outside_domain": "zero"
+        }
+      }
+    }
+  },
+  "independent_seed_offset": 376557,
+  "files": {
+    "detected.parquet": "e00c79c3135906e403e1b49f776ed876b0d0ff77ec100a72dc189512d355655a",
+    "parent.parquet": "dea0e7011b09b93d7a5b7a90711718a87fd3cbb577f2dbeac11513e55d5531b4",
+    "design.npz": "c0d839a66a3680a9b7ddee1bf6d590076dd442ddb78cd1e5cf2c69d60f7266f7"
+  }
+}

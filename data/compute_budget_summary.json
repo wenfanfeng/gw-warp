@@ -1,0 +1,946 @@
+{
+  "schema_version": "measured-compute-ledger-v2",
+  "provenance": {
+    "schema_version": "merged-compute-provenance-v2",
+    "sources": [
+      {
+        "source_filename": "job_record-2026_10_10 15_40_21.xlsx",
+        "source_sha256": "6546d3faf7361632f72a5767d91b6404b7e6d9376b7d89d901a052026f7ba499",
+        "source_sheet": "job_record-2026_10_10 15_40_21",
+        "source_data_rows": 140,
+        "source_type": "xlsx"
+      },
+      {
+        "source_filename": "job_record-2026_10_10 16_07_01.csv",
+        "source_sha256": "c18c118ceb4a96b231e3e533f6ac8e7317fed3301ce61c4461cb279649dc4f53",
+        "source_data_rows": 74,
+        "source_type": "csv",
+        "source_encoding": "GB18030",
+        "role": "Supplementary early Asimov upstream/selection records"
+      }
+    ],
+    "source_data_rows": 214,
+    "source_export_row_count": 214,
+    "duplicate_source_rows_removed": 0,
+    "export_date": "2026-10-10",
+    "timestamp_timezone": "Asia/Shanghai (cluster timestamps interpreted as local)",
+    "execution_time_unit": "seconds (checked against end minus start)",
+    "charge_unit": "CNY",
+    "charge_precision_decimal_places": 3,
+    "display_precision_decimal_places": 0,
+    "rounding_rule": "Nearest whole CNY and whole hour after aggregating exact source values (half up).",
+    "classification": "User-specified campaign order, submission dates, and named check/plot reruns.",
+    "model_job_mapping": {
+      "14873249": "H0",
+      "14873549": "H1",
+      "14873212": "H2"
+    },
+    "model_mapping_basis": "H0/H1/H2 assigned using the previously reported 65/83/112-hour runs; model names are not columns in the Excel export.",
+    "project_report": {
+      "total_charge_cny": "13500",
+      "period": "Early July 2026 through 10 October 2026",
+      "source": "Direct user report on 10 October 2026",
+      "production_parameter_campaign_start": "Late August 2026",
+      "unlisted_charge_classification": "Code testing and debugging",
+      "unlisted_runtime_hours": null,
+      "unlisted_runtime_note": "No runtime supplied for jobs outside the merged billing exports."
+    },
+    "coverage_limitations": [
+      "The merged exports cover recorded production-era jobs from 25 August through 9 October, including early Asimov upstream/selection costs.",
+      "The whole-project CNY 13500 total is user-reported, not the sum of these two exports.",
+      "Code testing/debugging cost is the user-directed residual after subtracting the merged exports from the project total. Its runtime is unavailable.",
+      "Both exports have no job-state column. All recorded charges are retained without inferring success/failure.",
+      "H0-H3 supplementation reuses noisy M3/H3, charged only once in noisy_M3.",
+      "Historical native diagnostic jobs describe the billed investigation, not a request to rerun or expand the workflow.",
+      "Waiting-time columns include dependency waiting and are not used as pure scheduler queue time.",
+      "Public ledger omits personal names, accounts, node hosts, QOS and memory details."
+    ]
+  },
+  "total": {
+    "job_count": 214,
+    "executed_job_count": 190,
+    "zero_execution_job_count": 24,
+    "execution_seconds": 7232003,
+    "summed_job_hours": 2008.8897222222222,
+    "node_hours": 2008.8897222222222,
+    "cpu_core_hours": 128249.25694444444,
+    "charge_cny": "7493.914",
+    "display": {
+      "charge_cny": 7494,
+      "summed_job_hours": 2009,
+      "node_hours": 2009,
+      "elapsed_span_hours": 1076
+    },
+    "first_start": "2026-08-25 19:15:10",
+    "last_end": "2026-10-09 15:21:54",
+    "elapsed_span_hours": 1076.1122222222223,
+    "peak_concurrent_nodes": 32
+  },
+  "project_accounting": {
+    "period": "Early July 2026 through 10 October 2026",
+    "source": "Direct user report on 10 October 2026",
+    "total_charge_cny": "13500.000",
+    "recorded_production_charge_cny": "7493.914",
+    "code_testing_debugging_charge_cny": "6006.086",
+    "code_testing_debugging_runtime_hours": null,
+    "display_cny": {
+      "total": 13500,
+      "recorded_production": 7494,
+      "code_testing_debugging": 6006
+    }
+  },
+  "campaigns": {
+    "Asimov": {
+      "job_count": 85,
+      "executed_job_count": 79,
+      "zero_execution_job_count": 6,
+      "execution_seconds": 2625434,
+      "summed_job_hours": 729.2872222222222,
+      "node_hours": 729.2872222222222,
+      "cpu_core_hours": 46658.807222222225,
+      "charge_cny": "2531.454",
+      "display": {
+        "charge_cny": 2531,
+        "summed_job_hours": 729,
+        "node_hours": 729,
+        "elapsed_span_hours": 253
+      },
+      "first_start": "2026-08-25 19:15:10",
+      "last_end": "2026-09-05 08:15:14",
+      "elapsed_span_hours": 253.0011111111111,
+      "peak_concurrent_nodes": 32
+    },
+    "noisy_M3": {
+      "job_count": 10,
+      "executed_job_count": 6,
+      "zero_execution_job_count": 4,
+      "execution_seconds": 646275,
+      "summed_job_hours": 179.52083333333334,
+      "node_hours": 179.52083333333334,
+      "cpu_core_hours": 11487.766666666666,
+      "charge_cny": "804.142",
+      "display": {
+        "charge_cny": 804,
+        "summed_job_hours": 180,
+        "node_hours": 180,
+        "elapsed_span_hours": 183
+      },
+      "first_start": "2026-09-03 01:02:18",
+      "last_end": "2026-09-10 16:13:15",
+      "elapsed_span_hours": 183.1825,
+      "peak_concurrent_nodes": 1
+    },
+    "H0_H3": {
+      "job_count": 13,
+      "executed_job_count": 13,
+      "zero_execution_job_count": 0,
+      "execution_seconds": 1058149,
+      "summed_job_hours": 293.9302777777778,
+      "node_hours": 293.9302777777778,
+      "cpu_core_hours": 18798.542777777777,
+      "charge_cny": "1315.892",
+      "display": {
+        "charge_cny": 1316,
+        "summed_job_hours": 294,
+        "node_hours": 294,
+        "elapsed_span_hours": 158
+      },
+      "first_start": "2026-09-11 18:29:25",
+      "last_end": "2026-09-18 08:19:59",
+      "elapsed_span_hours": 157.84277777777777,
+      "peak_concurrent_nodes": 3
+    },
+    "native": {
+      "job_count": 106,
+      "executed_job_count": 92,
+      "zero_execution_job_count": 14,
+      "execution_seconds": 2902145,
+      "summed_job_hours": 806.1513888888888,
+      "node_hours": 806.1513888888888,
+      "cpu_core_hours": 51304.14027777778,
+      "charge_cny": "2842.426",
+      "display": {
+        "charge_cny": 2842,
+        "summed_job_hours": 806,
+        "node_hours": 806,
+        "elapsed_span_hours": 511
+      },
+      "first_start": "2026-09-18 08:42:06",
+      "last_end": "2026-10-09 15:21:54",
+      "elapsed_span_hours": 510.66333333333336,
+      "peak_concurrent_nodes": 32
+    }
+  },
+  "stages": {
+    "Asimov": {
+      "upstream": {
+        "job_count": 1,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 34697,
+        "summed_job_hours": 9.638055555555555,
+        "node_hours": 9.638055555555555,
+        "cpu_core_hours": 616.8355555555555,
+        "charge_cny": "43.178",
+        "display": {
+          "charge_cny": 43,
+          "summed_job_hours": 10,
+          "node_hours": 10,
+          "elapsed_span_hours": 10
+        },
+        "first_start": "2026-08-25 19:15:10",
+        "last_end": "2026-08-26 04:53:27",
+        "elapsed_span_hours": 9.638055555555555,
+        "peak_concurrent_nodes": 1
+      },
+      "selection_prepare": {
+        "job_count": 1,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 115,
+        "summed_job_hours": 0.03194444444444444,
+        "node_hours": 0.03194444444444444,
+        "cpu_core_hours": 0.12777777777777777,
+        "charge_cny": "0.006",
+        "display": {
+          "charge_cny": 0,
+          "summed_job_hours": 0,
+          "node_hours": 0,
+          "elapsed_span_hours": 0
+        },
+        "first_start": "2026-08-26 04:53:27",
+        "last_end": "2026-08-26 04:55:22",
+        "elapsed_span_hours": 0.03194444444444444,
+        "peak_concurrent_nodes": 1
+      },
+      "selection_shards": {
+        "job_count": 64,
+        "executed_job_count": 64,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 2066195,
+        "summed_job_hours": 573.9430555555556,
+        "node_hours": 573.9430555555556,
+        "cpu_core_hours": 36732.35555555556,
+        "charge_cny": "1836.621",
+        "display": {
+          "charge_cny": 1837,
+          "summed_job_hours": 574,
+          "node_hours": 574,
+          "elapsed_span_hours": 26
+        },
+        "first_start": "2026-08-26 04:55:22",
+        "last_end": "2026-08-27 06:55:00",
+        "elapsed_span_hours": 25.99388888888889,
+        "peak_concurrent_nodes": 32
+      },
+      "selection_finalize": {
+        "job_count": 1,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 200,
+        "summed_job_hours": 0.05555555555555555,
+        "node_hours": 0.05555555555555555,
+        "cpu_core_hours": 0.2222222222222222,
+        "charge_cny": "0.011",
+        "display": {
+          "charge_cny": 0,
+          "summed_job_hours": 0,
+          "node_hours": 0,
+          "elapsed_span_hours": 0
+        },
+        "first_start": "2026-08-27 06:55:00",
+        "last_end": "2026-08-27 06:58:20",
+        "elapsed_span_hours": 0.05555555555555555,
+        "peak_concurrent_nodes": 1
+      },
+      "selection_validate": {
+        "job_count": 2,
+        "executed_job_count": 2,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 72678,
+        "summed_job_hours": 20.188333333333333,
+        "node_hours": 20.188333333333333,
+        "cpu_core_hours": 1292.0533333333333,
+        "charge_cny": "90.444",
+        "display": {
+          "charge_cny": 90,
+          "summed_job_hours": 20,
+          "node_hours": 20,
+          "elapsed_span_hours": 21
+        },
+        "first_start": "2026-08-27 06:58:20",
+        "last_end": "2026-08-28 03:35:43",
+        "elapsed_span_hours": 20.623055555555556,
+        "peak_concurrent_nodes": 1
+      },
+      "nested_prepare": {
+        "job_count": 2,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 1,
+        "execution_seconds": 400,
+        "summed_job_hours": 0.1111111111111111,
+        "node_hours": 0.1111111111111111,
+        "cpu_core_hours": 7.111111111111111,
+        "charge_cny": "0.498",
+        "display": {
+          "charge_cny": 0,
+          "summed_job_hours": 0,
+          "node_hours": 0,
+          "elapsed_span_hours": 0
+        },
+        "first_start": "2026-08-28 03:35:43",
+        "last_end": "2026-08-28 03:42:23",
+        "elapsed_span_hours": 0.1111111111111111,
+        "peak_concurrent_nodes": 1
+      },
+      "nested": {
+        "job_count": 3,
+        "executed_job_count": 2,
+        "zero_execution_job_count": 1,
+        "execution_seconds": 450536,
+        "summed_job_hours": 125.14888888888889,
+        "node_hours": 125.14888888888889,
+        "cpu_core_hours": 8009.528888888889,
+        "charge_cny": "560.667",
+        "display": {
+          "charge_cny": 561,
+          "summed_job_hours": 125,
+          "node_hours": 125,
+          "elapsed_span_hours": 127
+        },
+        "first_start": "2026-08-28 03:42:23",
+        "last_end": "2026-09-02 10:34:41",
+        "elapsed_span_hours": 126.87166666666667,
+        "peak_concurrent_nodes": 1
+      },
+      "nested_combine": {
+        "job_count": 3,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 2,
+        "execution_seconds": 130,
+        "summed_job_hours": 0.03611111111111111,
+        "node_hours": 0.03611111111111111,
+        "cpu_core_hours": 0.03611111111111111,
+        "charge_cny": "0.002",
+        "display": {
+          "charge_cny": 0,
+          "summed_job_hours": 0,
+          "node_hours": 0,
+          "elapsed_span_hours": 0
+        },
+        "first_start": "2026-09-02 10:34:41",
+        "last_end": "2026-09-02 10:36:51",
+        "elapsed_span_hours": 0.03611111111111111,
+        "peak_concurrent_nodes": 1
+      },
+      "analysis": {
+        "job_count": 8,
+        "executed_job_count": 6,
+        "zero_execution_job_count": 2,
+        "execution_seconds": 483,
+        "summed_job_hours": 0.13416666666666666,
+        "node_hours": 0.13416666666666666,
+        "cpu_core_hours": 0.5366666666666666,
+        "charge_cny": "0.027",
+        "display": {
+          "charge_cny": 0,
+          "summed_job_hours": 0,
+          "node_hours": 0,
+          "elapsed_span_hours": 70
+        },
+        "first_start": "2026-09-02 10:36:51",
+        "last_end": "2026-09-05 08:15:14",
+        "elapsed_span_hours": 69.63972222222222,
+        "peak_concurrent_nodes": 1
+      }
+    },
+    "noisy_M3": {
+      "upstream": {
+        "job_count": 1,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 82880,
+        "summed_job_hours": 23.022222222222222,
+        "node_hours": 23.022222222222222,
+        "cpu_core_hours": 1473.4222222222222,
+        "charge_cny": "103.140",
+        "display": {
+          "charge_cny": 103,
+          "summed_job_hours": 23,
+          "node_hours": 23,
+          "elapsed_span_hours": 23
+        },
+        "first_start": "2026-09-03 01:02:18",
+        "last_end": "2026-09-04 00:03:38",
+        "elapsed_span_hours": 23.022222222222222,
+        "peak_concurrent_nodes": 1
+      },
+      "selection_validate": {
+        "job_count": 1,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 111406,
+        "summed_job_hours": 30.94611111111111,
+        "node_hours": 30.94611111111111,
+        "cpu_core_hours": 1980.5511111111111,
+        "charge_cny": "138.639",
+        "display": {
+          "charge_cny": 139,
+          "summed_job_hours": 31,
+          "node_hours": 31,
+          "elapsed_span_hours": 31
+        },
+        "first_start": "2026-09-04 00:03:39",
+        "last_end": "2026-09-05 07:00:25",
+        "elapsed_span_hours": 30.94611111111111,
+        "peak_concurrent_nodes": 1
+      },
+      "nested_prepare": {
+        "job_count": 2,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 1,
+        "execution_seconds": 457,
+        "summed_job_hours": 0.12694444444444444,
+        "node_hours": 0.12694444444444444,
+        "cpu_core_hours": 8.124444444444444,
+        "charge_cny": "0.569",
+        "display": {
+          "charge_cny": 1,
+          "summed_job_hours": 0,
+          "node_hours": 0,
+          "elapsed_span_hours": 0
+        },
+        "first_start": "2026-09-05 09:56:14",
+        "last_end": "2026-09-05 10:03:51",
+        "elapsed_span_hours": 0.12694444444444444,
+        "peak_concurrent_nodes": 1
+      },
+      "nested": {
+        "job_count": 3,
+        "executed_job_count": 2,
+        "zero_execution_job_count": 1,
+        "execution_seconds": 451438,
+        "summed_job_hours": 125.39944444444444,
+        "node_hours": 125.39944444444444,
+        "cpu_core_hours": 8025.564444444444,
+        "charge_cny": "561.789",
+        "display": {
+          "charge_cny": 562,
+          "summed_job_hours": 125,
+          "node_hours": 125,
+          "elapsed_span_hours": 126
+        },
+        "first_start": "2026-09-05 10:03:52",
+        "last_end": "2026-09-10 16:11:40",
+        "elapsed_span_hours": 126.13,
+        "peak_concurrent_nodes": 1
+      },
+      "analysis": {
+        "job_count": 3,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 2,
+        "execution_seconds": 94,
+        "summed_job_hours": 0.026111111111111113,
+        "node_hours": 0.026111111111111113,
+        "cpu_core_hours": 0.10444444444444445,
+        "charge_cny": "0.005",
+        "display": {
+          "charge_cny": 0,
+          "summed_job_hours": 0,
+          "node_hours": 0,
+          "elapsed_span_hours": 0
+        },
+        "first_start": "2026-09-10 16:11:41",
+        "last_end": "2026-09-10 16:13:15",
+        "elapsed_span_hours": 0.026111111111111113,
+        "peak_concurrent_nodes": 1
+      }
+    },
+    "H0_H3": {
+      "selection_validate": {
+        "job_count": 1,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 124869,
+        "summed_job_hours": 34.685833333333335,
+        "node_hours": 34.685833333333335,
+        "cpu_core_hours": 2219.8933333333334,
+        "charge_cny": "155.393",
+        "display": {
+          "charge_cny": 155,
+          "summed_job_hours": 35,
+          "node_hours": 35,
+          "elapsed_span_hours": 35
+        },
+        "first_start": "2026-09-11 18:29:25",
+        "last_end": "2026-09-13 05:10:34",
+        "elapsed_span_hours": 34.685833333333335,
+        "peak_concurrent_nodes": 1
+      },
+      "selection_repair": {
+        "job_count": 1,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 156,
+        "summed_job_hours": 0.043333333333333335,
+        "node_hours": 0.043333333333333335,
+        "cpu_core_hours": 0.17333333333333334,
+        "charge_cny": "0.009",
+        "display": {
+          "charge_cny": 0,
+          "summed_job_hours": 0,
+          "node_hours": 0,
+          "elapsed_span_hours": 0
+        },
+        "first_start": "2026-09-13 09:51:57",
+        "last_end": "2026-09-13 09:54:33",
+        "elapsed_span_hours": 0.043333333333333335,
+        "peak_concurrent_nodes": 1
+      },
+      "nested_prepare": {
+        "job_count": 1,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 162,
+        "summed_job_hours": 0.045,
+        "node_hours": 0.045,
+        "cpu_core_hours": 2.88,
+        "charge_cny": "0.202",
+        "display": {
+          "charge_cny": 0,
+          "summed_job_hours": 0,
+          "node_hours": 0,
+          "elapsed_span_hours": 0
+        },
+        "first_start": "2026-09-13 10:14:56",
+        "last_end": "2026-09-13 10:17:38",
+        "elapsed_span_hours": 0.045,
+        "peak_concurrent_nodes": 1
+      },
+      "nested": {
+        "job_count": 3,
+        "executed_job_count": 3,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 932368,
+        "summed_job_hours": 258.99111111111114,
+        "node_hours": 258.99111111111114,
+        "cpu_core_hours": 16575.431111111113,
+        "charge_cny": "1160.281",
+        "display": {
+          "charge_cny": 1160,
+          "summed_job_hours": 259,
+          "node_hours": 259,
+          "elapsed_span_hours": 112
+        },
+        "first_start": "2026-09-13 10:17:38",
+        "last_end": "2026-09-18 02:17:38",
+        "elapsed_span_hours": 112.0,
+        "peak_concurrent_nodes": 3
+      },
+      "nested_combine": {
+        "job_count": 1,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 71,
+        "summed_job_hours": 0.01972222222222222,
+        "node_hours": 0.01972222222222222,
+        "cpu_core_hours": 0.01972222222222222,
+        "charge_cny": "0.001",
+        "display": {
+          "charge_cny": 0,
+          "summed_job_hours": 0,
+          "node_hours": 0,
+          "elapsed_span_hours": 0
+        },
+        "first_start": "2026-09-18 02:17:38",
+        "last_end": "2026-09-18 02:18:49",
+        "elapsed_span_hours": 0.01972222222222222,
+        "peak_concurrent_nodes": 1
+      },
+      "analysis": {
+        "job_count": 6,
+        "executed_job_count": 6,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 523,
+        "summed_job_hours": 0.14527777777777778,
+        "node_hours": 0.14527777777777778,
+        "cpu_core_hours": 0.14527777777777778,
+        "charge_cny": "0.006",
+        "display": {
+          "charge_cny": 0,
+          "summed_job_hours": 0,
+          "node_hours": 0,
+          "elapsed_span_hours": 34
+        },
+        "first_start": "2026-09-16 22:06:13",
+        "last_end": "2026-09-18 08:19:59",
+        "elapsed_span_hours": 34.22944444444445,
+        "peak_concurrent_nodes": 1
+      }
+    },
+    "native": {
+      "upstream": {
+        "job_count": 1,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 21160,
+        "summed_job_hours": 5.877777777777778,
+        "node_hours": 5.877777777777778,
+        "cpu_core_hours": 376.1777777777778,
+        "charge_cny": "26.332",
+        "display": {
+          "charge_cny": 26,
+          "summed_job_hours": 6,
+          "node_hours": 6,
+          "elapsed_span_hours": 6
+        },
+        "first_start": "2026-09-18 08:42:06",
+        "last_end": "2026-09-18 14:34:46",
+        "elapsed_span_hours": 5.877777777777778,
+        "peak_concurrent_nodes": 1
+      },
+      "selection_prepare": {
+        "job_count": 1,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 87,
+        "summed_job_hours": 0.024166666666666666,
+        "node_hours": 0.024166666666666666,
+        "cpu_core_hours": 0.09666666666666666,
+        "charge_cny": "0.005",
+        "display": {
+          "charge_cny": 0,
+          "summed_job_hours": 0,
+          "node_hours": 0,
+          "elapsed_span_hours": 0
+        },
+        "first_start": "2026-09-18 14:34:46",
+        "last_end": "2026-09-18 14:36:13",
+        "elapsed_span_hours": 0.024166666666666666,
+        "peak_concurrent_nodes": 1
+      },
+      "selection_shards": {
+        "job_count": 64,
+        "executed_job_count": 64,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 2106057,
+        "summed_job_hours": 585.0158333333334,
+        "node_hours": 585.0158333333334,
+        "cpu_core_hours": 37441.013333333336,
+        "charge_cny": "1872.047",
+        "display": {
+          "charge_cny": 1872,
+          "summed_job_hours": 585,
+          "node_hours": 585,
+          "elapsed_span_hours": 31
+        },
+        "first_start": "2026-09-18 14:36:13",
+        "last_end": "2026-09-19 21:18:58",
+        "elapsed_span_hours": 30.7125,
+        "peak_concurrent_nodes": 32
+      },
+      "selection_finalize": {
+        "job_count": 1,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 241,
+        "summed_job_hours": 0.06694444444444445,
+        "node_hours": 0.06694444444444445,
+        "cpu_core_hours": 0.2677777777777778,
+        "charge_cny": "0.013",
+        "display": {
+          "charge_cny": 0,
+          "summed_job_hours": 0,
+          "node_hours": 0,
+          "elapsed_span_hours": 0
+        },
+        "first_start": "2026-09-19 21:18:58",
+        "last_end": "2026-09-19 21:22:59",
+        "elapsed_span_hours": 0.06694444444444445,
+        "peak_concurrent_nodes": 1
+      },
+      "selection_validate": {
+        "job_count": 4,
+        "executed_job_count": 4,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 135994,
+        "summed_job_hours": 37.77611111111111,
+        "node_hours": 37.77611111111111,
+        "cpu_core_hours": 2417.6711111111113,
+        "charge_cny": "169.237",
+        "display": {
+          "charge_cny": 169,
+          "summed_job_hours": 38,
+          "node_hours": 38,
+          "elapsed_span_hours": 93
+        },
+        "first_start": "2026-09-19 21:22:59",
+        "last_end": "2026-09-23 18:31:40",
+        "elapsed_span_hours": 93.14472222222223,
+        "peak_concurrent_nodes": 1
+      },
+      "nested_prepare": {
+        "job_count": 4,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 3,
+        "execution_seconds": 460,
+        "summed_job_hours": 0.12777777777777777,
+        "node_hours": 0.12777777777777777,
+        "cpu_core_hours": 8.177777777777777,
+        "charge_cny": "0.572",
+        "display": {
+          "charge_cny": 1,
+          "summed_job_hours": 0,
+          "node_hours": 0,
+          "elapsed_span_hours": 0
+        },
+        "first_start": "2026-09-23 18:31:41",
+        "last_end": "2026-09-23 18:39:21",
+        "elapsed_span_hours": 0.12777777777777777,
+        "peak_concurrent_nodes": 1
+      },
+      "nested": {
+        "job_count": 5,
+        "executed_job_count": 2,
+        "zero_execution_job_count": 3,
+        "execution_seconds": 464679,
+        "summed_job_hours": 129.0775,
+        "node_hours": 129.0775,
+        "cpu_core_hours": 8260.96,
+        "charge_cny": "578.268",
+        "display": {
+          "charge_cny": 578,
+          "summed_job_hours": 129,
+          "node_hours": 129,
+          "elapsed_span_hours": 129
+        },
+        "first_start": "2026-09-23 18:39:21",
+        "last_end": "2026-09-29 04:08:38",
+        "elapsed_span_hours": 129.48805555555555,
+        "peak_concurrent_nodes": 1
+      },
+      "nested_combine": {
+        "job_count": 5,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 4,
+        "execution_seconds": 120,
+        "summed_job_hours": 0.03333333333333333,
+        "node_hours": 0.03333333333333333,
+        "cpu_core_hours": 0.03333333333333333,
+        "charge_cny": "0.002",
+        "display": {
+          "charge_cny": 0,
+          "summed_job_hours": 0,
+          "node_hours": 0,
+          "elapsed_span_hours": 0
+        },
+        "first_start": "2026-09-29 04:08:38",
+        "last_end": "2026-09-29 04:10:38",
+        "elapsed_span_hours": 0.03333333333333333,
+        "peak_concurrent_nodes": 1
+      },
+      "analysis": {
+        "job_count": 10,
+        "executed_job_count": 6,
+        "zero_execution_job_count": 4,
+        "execution_seconds": 491,
+        "summed_job_hours": 0.1363888888888889,
+        "node_hours": 0.1363888888888889,
+        "cpu_core_hours": 1.0911111111111111,
+        "charge_cny": "0.054",
+        "display": {
+          "charge_cny": 0,
+          "summed_job_hours": 0,
+          "node_hours": 0,
+          "elapsed_span_hours": 251
+        },
+        "first_start": "2026-09-29 04:10:39",
+        "last_end": "2026-10-09 15:21:54",
+        "elapsed_span_hours": 251.1875,
+        "peak_concurrent_nodes": 1
+      },
+      "support_pilot": {
+        "job_count": 1,
+        "executed_job_count": 1,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 152340,
+        "summed_job_hours": 42.31666666666667,
+        "node_hours": 42.31666666666667,
+        "cpu_core_hours": 2708.266666666667,
+        "charge_cny": "189.579",
+        "display": {
+          "charge_cny": 190,
+          "summed_job_hours": 42,
+          "node_hours": 42,
+          "elapsed_span_hours": 42
+        },
+        "first_start": "2026-09-20 23:38:28",
+        "last_end": "2026-09-22 17:57:28",
+        "elapsed_span_hours": 42.31666666666667,
+        "peak_concurrent_nodes": 1
+      },
+      "diagnostics": {
+        "job_count": 10,
+        "executed_job_count": 10,
+        "zero_execution_job_count": 0,
+        "execution_seconds": 20516,
+        "summed_job_hours": 5.698888888888889,
+        "node_hours": 5.698888888888889,
+        "cpu_core_hours": 90.38472222222222,
+        "charge_cny": "6.317",
+        "display": {
+          "charge_cny": 6,
+          "summed_job_hours": 6,
+          "node_hours": 6,
+          "elapsed_span_hours": 14
+        },
+        "first_start": "2026-09-29 08:34:02",
+        "last_end": "2026-09-29 22:23:31",
+        "elapsed_span_hours": 13.824722222222222,
+        "peak_concurrent_nodes": 1
+      }
+    }
+  },
+  "nested_models": {
+    "Asimov_M3": {
+      "job_count": 3,
+      "executed_job_count": 2,
+      "zero_execution_job_count": 1,
+      "execution_seconds": 450536,
+      "summed_job_hours": 125.14888888888889,
+      "node_hours": 125.14888888888889,
+      "cpu_core_hours": 8009.528888888889,
+      "charge_cny": "560.667",
+      "display": {
+        "charge_cny": 561,
+        "summed_job_hours": 125,
+        "node_hours": 125,
+        "elapsed_span_hours": 127
+      },
+      "first_start": "2026-08-28 03:42:23",
+      "last_end": "2026-09-02 10:34:41",
+      "elapsed_span_hours": 126.87166666666667,
+      "peak_concurrent_nodes": 1
+    },
+    "H3_M3": {
+      "job_count": 3,
+      "executed_job_count": 2,
+      "zero_execution_job_count": 1,
+      "execution_seconds": 451438,
+      "summed_job_hours": 125.39944444444444,
+      "node_hours": 125.39944444444444,
+      "cpu_core_hours": 8025.564444444444,
+      "charge_cny": "561.789",
+      "display": {
+        "charge_cny": 562,
+        "summed_job_hours": 125,
+        "node_hours": 125,
+        "elapsed_span_hours": 126
+      },
+      "first_start": "2026-09-05 10:03:52",
+      "last_end": "2026-09-10 16:11:40",
+      "elapsed_span_hours": 126.13,
+      "peak_concurrent_nodes": 1
+    },
+    "H0": {
+      "job_count": 1,
+      "executed_job_count": 1,
+      "zero_execution_job_count": 0,
+      "execution_seconds": 232608,
+      "summed_job_hours": 64.61333333333333,
+      "node_hours": 64.61333333333333,
+      "cpu_core_hours": 4135.253333333333,
+      "charge_cny": "289.468",
+      "display": {
+        "charge_cny": 289,
+        "summed_job_hours": 65,
+        "node_hours": 65,
+        "elapsed_span_hours": 65
+      },
+      "first_start": "2026-09-13 10:17:38",
+      "last_end": "2026-09-16 02:54:26",
+      "elapsed_span_hours": 64.61333333333333,
+      "peak_concurrent_nodes": 1
+    },
+    "H1": {
+      "job_count": 1,
+      "executed_job_count": 1,
+      "zero_execution_job_count": 0,
+      "execution_seconds": 298091,
+      "summed_job_hours": 82.80305555555556,
+      "node_hours": 82.80305555555556,
+      "cpu_core_hours": 5299.395555555556,
+      "charge_cny": "370.958",
+      "display": {
+        "charge_cny": 371,
+        "summed_job_hours": 83,
+        "node_hours": 83,
+        "elapsed_span_hours": 83
+      },
+      "first_start": "2026-09-13 10:39:52",
+      "last_end": "2026-09-16 21:28:03",
+      "elapsed_span_hours": 82.80305555555556,
+      "peak_concurrent_nodes": 1
+    },
+    "H2": {
+      "job_count": 1,
+      "executed_job_count": 1,
+      "zero_execution_job_count": 0,
+      "execution_seconds": 401669,
+      "summed_job_hours": 111.57472222222222,
+      "node_hours": 111.57472222222222,
+      "cpu_core_hours": 7140.782222222222,
+      "charge_cny": "499.855",
+      "display": {
+        "charge_cny": 500,
+        "summed_job_hours": 112,
+        "node_hours": 112,
+        "elapsed_span_hours": 112
+      },
+      "first_start": "2026-09-13 10:43:09",
+      "last_end": "2026-09-18 02:17:38",
+      "elapsed_span_hours": 111.57472222222222,
+      "peak_concurrent_nodes": 1
+    },
+    "native_8D": {
+      "job_count": 5,
+      "executed_job_count": 2,
+      "zero_execution_job_count": 3,
+      "execution_seconds": 464679,
+      "summed_job_hours": 129.0775,
+      "node_hours": 129.0775,
+      "cpu_core_hours": 8260.96,
+      "charge_cny": "578.268",
+      "display": {
+        "charge_cny": 578,
+        "summed_job_hours": 129,
+        "node_hours": 129,
+        "elapsed_span_hours": 129
+      },
+      "first_start": "2026-09-23 18:39:21",
+      "last_end": "2026-09-29 04:08:38",
+      "elapsed_span_hours": 129.48805555555555,
+      "peak_concurrent_nodes": 1
+    }
+  },
+  "H0_H3_nested_reusing_noisy_M3": {
+    "job_count": 6,
+    "executed_job_count": 5,
+    "zero_execution_job_count": 1,
+    "execution_seconds": 1383806,
+    "summed_job_hours": 384.3905555555556,
+    "node_hours": 384.3905555555556,
+    "cpu_core_hours": 24600.995555555557,
+    "charge_cny": "1722.070",
+    "display": {
+      "charge_cny": 1722,
+      "summed_job_hours": 384,
+      "node_hours": 384,
+      "elapsed_span_hours": 304
+    },
+    "first_start": "2026-09-05 10:03:52",
+    "last_end": "2026-09-18 02:17:38",
+    "elapsed_span_hours": 304.2294444444444,
+    "peak_concurrent_nodes": 3
+  }
+}

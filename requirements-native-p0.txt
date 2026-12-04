@@ -1,0 +1,10 @@
+# Prepared native8-input workflow; detector/Fisher/selection computation is not run.
+# Keep the same installed environment throughout a run and checkpoint recovery.
+numpy>=1.26,<2.5
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
+pyyaml>=6.0
+pyarrow>=14.0
+h5py>=3.9
+dynesty==3.0.0

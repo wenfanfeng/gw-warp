@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+
+gw_warp_outputs/
+logs/*.out
+logs/*.err
+.cleanup_archive/
+.codex_ppt_tmp/
+.chart-data-*/
+.pytest_cache/
+.ruff_cache/
+dist/
+output/
+tmp/

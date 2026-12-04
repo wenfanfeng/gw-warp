@@ -1,0 +1,56 @@
+{
+  "schema_version": "merged-compute-provenance-v2",
+  "sources": [
+    {
+      "source_filename": "job_record-2026_10_10 15_40_21.xlsx",
+      "source_sha256": "6546d3faf7361632f72a5767d91b6404b7e6d9376b7d89d901a052026f7ba499",
+      "source_sheet": "job_record-2026_10_10 15_40_21",
+      "source_data_rows": 140,
+      "source_type": "xlsx"
+    },
+    {
+      "source_filename": "job_record-2026_10_10 16_07_01.csv",
+      "source_sha256": "c18c118ceb4a96b231e3e533f6ac8e7317fed3301ce61c4461cb279649dc4f53",
+      "source_data_rows": 74,
+      "source_type": "csv",
+      "source_encoding": "GB18030",
+      "role": "Supplementary early Asimov upstream/selection records"
+    }
+  ],
+  "source_data_rows": 214,
+  "source_export_row_count": 214,
+  "duplicate_source_rows_removed": 0,
+  "export_date": "2026-10-10",
+  "timestamp_timezone": "Asia/Shanghai (cluster timestamps interpreted as local)",
+  "execution_time_unit": "seconds (checked against end minus start)",
+  "charge_unit": "CNY",
+  "charge_precision_decimal_places": 3,
+  "display_precision_decimal_places": 0,
+  "rounding_rule": "Nearest whole CNY and whole hour after aggregating exact source values (half up).",
+  "classification": "User-specified campaign order, submission dates, and named check/plot reruns.",
+  "model_job_mapping": {
+    "14873249": "H0",
+    "14873549": "H1",
+    "14873212": "H2"
+  },
+  "model_mapping_basis": "H0/H1/H2 assigned using the previously reported 65/83/112-hour runs; model names are not columns in the Excel export.",
+  "project_report": {
+    "total_charge_cny": "13500",
+    "period": "Early July 2026 through 10 October 2026",
+    "source": "Direct user report on 10 October 2026",
+    "production_parameter_campaign_start": "Late August 2026",
+    "unlisted_charge_classification": "Code testing and debugging",
+    "unlisted_runtime_hours": null,
+    "unlisted_runtime_note": "No runtime supplied for jobs outside the merged billing exports."
+  },
+  "coverage_limitations": [
+    "The merged exports cover recorded production-era jobs from 25 August through 9 October, including early Asimov upstream/selection costs.",
+    "The whole-project CNY 13500 total is user-reported, not the sum of these two exports.",
+    "Code testing/debugging cost is the user-directed residual after subtracting the merged exports from the project total. Its runtime is unavailable.",
+    "Both exports have no job-state column. All recorded charges are retained without inferring success/failure.",
+    "H0-H3 supplementation reuses noisy M3/H3, charged only once in noisy_M3.",
+    "Historical native diagnostic jobs describe the billed investigation, not a request to rerun or expand the workflow.",
+    "Waiting-time columns include dependency waiting and are not used as pure scheduler queue time.",
+    "Public ledger omits personal names, accounts, node hosts, QOS and memory details."
+  ]
+}

@@ -1,0 +1,11 @@
+numpy>=1.26,<2.5
+scipy>=1.11
+pandas>=2.0
+h5py>=3.9
+tables>=3.9
+matplotlib>=3.8
+pyyaml>=6.0
+tqdm>=4.66
+dynesty>=2.1.2
+pyarrow>=14.0
+# Install GWSpace from the official repository or a site module.

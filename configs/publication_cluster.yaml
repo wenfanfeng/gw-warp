@@ -1,0 +1,505 @@
+project: gw_warp
+random_seed: 20260630
+output_dir: /path/to/pku-workspace/gw_warp_outputs
+publication:
+  case: controlled
+catalogue:
+  format: pandas_hdf_collection
+  input_directory: /path/to/pku-workspace/LISA_f3_fiducial
+  file_pattern: LISA_f3_*_FZ_fiducial_*.hdf
+  hdf_key: LISA_f3_FZ_fiducial
+  expected_segment_count: 60
+  allow_empty_segments: true
+  strict_schema: true
+  drop_exact_duplicates: true
+  fdot_if_missing: circular_gw_quadrupole
+  orientation_if_missing: isotropic
+  orientation_seed_offset: 314159
+  spatial_mode: vertical_transform
+  disk_selection:
+    enabled: true
+    coordinate_scale_to_kpc: 1.0
+    # Parent/mock-catalogue domain.  Keep the parent to 20 kpc so the
+    # controlled transform and outer-disk diagnostics are not constructed
+    # from the smaller formal tomography sample.  No spherical r_3D cut is
+    # applied: with the controlled |Z| cut it was redundant, while for the
+    # native preserve-input case it would silently truncate the original
+    # high-|Z| tail.
+    R_min_kpc: 0.0
+    R_max_kpc: 20.0
+    # Controlled injections exclude extreme non-disk vertical contaminants
+    # before imposing the target warp/flare.  The native source overrides
+    # this with null and therefore preserves every finite original Z at
+    # R <= 20 kpc.
+    abs_Z_max_kpc: 10.0
+  sources:
+    lisa_f3_fiducial:
+      format: pandas_hdf_collection
+      input_directory: /path/to/pku-workspace/LISA_f3_fiducial
+      output_dir: /path/to/pku-workspace/gw_warp_outputs
+      spatial_mode: vertical_transform
+    lisa_f3_native:
+      format: pandas_hdf_collection
+      input_directory: /path/to/pku-workspace/LISA_f3_fiducial
+      output_dir: /path/to/pku-workspace/gw_warp_outputs/native/lisa_f3
+      spatial_mode: preserve_input
+      config_overrides:
+        catalogue:
+          disk_selection:
+            abs_Z_max_kpc: null
+        publication:
+          case: native
+        nested_sampling:
+          models: [native_twisted_warp_flare]
+        selection:
+          injection_pool_path: /path/to/pku-workspace/gw_warp_outputs/native/lisa_f3/selection/injection_pool.parquet
+          validation:
+            # Native recovery must build its parameter-support rule from the
+            # selection-corrected posterior.  Reweighting the former
+            # event-only pilot left only about three effective support points.
+            pilot_use_selection: true
+            pilot_nested_dir: /path/to/pku-workspace/gw_warp_outputs/native/lisa_f3/nested_pilot_selection_aware
+            # Native 4096-vs-2048 posterior-shape audit: 63/64 support points
+            # are below 0.2; the sole maximum is 0.222696. Keep the node gate
+            # at 0.2 and use a separately reported 0.25 time-grid tolerance.
+            max_time_grid_loglike_error: 0.25
+            # This is a support-design run, not the formal native posterior.
+            # The formal run retains nlive=800 and dlogz=0.2 below.
+            pilot_sampler:
+              nlive: 400
+              dlogz: 0.5
+              maxcall: null
+              # The support pilot needs a baseline posterior only; do not pay
+              # for dynesty's default sequence of extra dynamic batches.
+              maxbatch: 0
+    # Optional independent native M3 recovery, with its own native_analysis.
+    # This reuses the ORIGINAL native population,
+    # not the controlled injection, and never overwrites the completed 8D run.
+    # Use native_reuse configure / submit_native_m3_comparison.sh to stage the
+    # immutable upstream links and independently validate this six-D model.
+    lisa_f3_native_m3:
+      format: pandas_hdf_collection
+      input_directory: /path/to/pku-workspace/LISA_f3_fiducial
+      output_dir: /path/to/pku-workspace/gw_warp_outputs/native/lisa_f3_m3
+      spatial_mode: preserve_input
+      config_overrides:
+        catalogue:
+          disk_selection:
+            abs_Z_max_kpc: null
+        publication:
+          case: native
+        nested_sampling:
+          models: [matched_static_warp_flare]
+        selection:
+          # Keep the frozen native8 proposal and its stored logq_Z, rather
+          # than regenerate detector responses using a new model proposal.
+          injection_pool_path: /path/to/pku-workspace/gw_warp_outputs/native/lisa_f3/selection/injection_pool.parquet
+          compute_pool_if_missing: false
+          validation:
+            pilot_use_selection: true
+            pilot_nested_dir: /path/to/pku-workspace/gw_warp_outputs/native/lisa_f3_m3/nested_pilot_selection_aware
+            max_time_grid_loglike_error: 0.25
+            pilot_sampler:
+              nlive: 400
+              dlogz: 0.5
+              maxcall: null
+              maxbatch: 0
+        native_comparison:
+          reference_output_dir: /path/to/pku-workspace/gw_warp_outputs/native/lisa_f3
+spatial_model:
+  sun_position_kpc:
+  - -8.178
+  - 0.0
+  - 0.025
+  radial_scale_length_kpc: 2.5
+  R_max_kpc: 20.0
+  vertical_profile: sech2
+  fiducial_warp: uppal2024_old_rc
+  fiducial_flare: uppal2024_polynomial
+  vertical_transform:
+    method: quantile
+    quantile_assignment: randomized_within_R_age
+    target_profile: sech2
+    use_age_bins: true
+    R_bins_kpc:
+    - 0
+    - 4
+    - 6
+    - 7.4
+    - 9
+    - 11
+    - 13
+    - 15
+    - 17.5
+    - 20
+    age_bins_Gyr:
+    - 0
+    - 4
+    - 8
+    - 15
+    phi_bins: 12
+    min_bin_size: 50
+    min_midplane_bin_size: 50
+    min_quantile_bin_size: 50
+    fallback_h_kpc: 0.35
+    formal_scheme: randomized_R_age_rank_quantile_static_warp_flare_v4
+    closure_check:
+      strict: true
+      max_abs_age_height_correlation: 0.05
+    quantile_clip: 1.0e-06
+    min_target_h_kpc: 0.001
+    max_target_h_kpc: 3.5
+    max_abs_Z_new_kpc: 30.0
+  warp_domain:
+    R_min_kpc: 0.0
+    R_max_kpc: 20.0
+    outside_domain: error
+analysis:
+  radial_domain:
+    # Half-open latent forecast domain [0,16) kpc.  This is the common
+    # data/selection domain where the network retains sufficient azimuthal
+    # coverage for warp tomography; it is not an observational cut that could
+    # be applied to future sources using an unknown true radius.
+    enabled: true
+    R_min_kpc: 0.0
+    R_max_kpc: 16.0
+    detected_radius_column: R_true_kpc
+    selection_radius_column: R_kpc
+observing:
+  detectors:
+  - LISA
+  - TianQin
+  - Taiji
+  tdi_backend: gwspace
+  tdi_channels: AET
+  # The previous 8192-versus-4096 selection audit converged; promote the
+  # cheaper grid to the common data/selection production resolution.
+  n_time_samples: 4096
+  time_grid: midpoint
+  carrier_phase_average: analytic_quadrature
+  Tobs_years:
+    LISA: 4.0
+    TianQin: 4.0
+    Taiji: 4.0
+  detection_snr_threshold: 7.0
+  prefilter_snr: null
+parallel:
+  enabled: true
+  workers: 64
+  chunksize: 128
+  start_method: fork
+fisher:
+  mode: numerical
+  strict_position_covariance: true
+  detectors_to_compute:
+  - LISA
+  - Network
+  parameters:
+  - lnA
+  - cosi
+  - psi
+  - theta
+  - phi
+  - f0
+  - fdot
+  - phi0
+  n_time_samples: 4096
+  svd_condition_max: 1.0e12
+  identity_tolerance: 1.0e-3
+  strict_identity_check: true
+  strict_distance_inference: true
+  strict_distance_relation: true
+  distance_relation_tolerance: 1.0e-3
+  covariance_semantics: measurement_likelihood
+  prior_precision_scale: 0.0
+  step_convergence:
+    enabled: true
+    use_richardson: true
+    relative_tolerance: 0.20
+    strict: false
+  # Counterfactual prior-sensitivity audit only; never added in production.
+  prior_sigma:
+    lnA: 5.0
+    cosi: 1.0
+    psi: 3.141592653589793
+    theta: 3.141592653589793
+    phi: 6.283185307179586
+    f0: 1.0e-06
+    fdot: 1.0e-10
+    phi0: 6.283185307179586
+inference:
+  simulate_measurement_noise: true
+  measurement_noise_seed: 20260701
+  coordinate_marginalization:
+    enabled: true
+    method: scrambled_sobol
+    external_posterior_samples:
+      enabled: false
+      path: null
+      sha256: null
+      require_sha256: true
+      source_id_column: source_id
+      samples_per_source: 512
+      minimum_samples_per_source: 512
+      prior_uniform_in_R_phi_Z: false
+    scrambled_sobol:
+      scrambles: 8
+      nodes_per_scramble: 128
+      seed_offset: 271828
+    max_M3_parameter_shift_sigma: 0.2
+    distance_bounds_kpc: [0.0001, 500.0]
+    parent_prior:
+      enabled: true
+      strict: true
+      R_bins_kpc: [0, 4, 6, 7.4, 9, 11, 13, 15, 16]
+      phi_bins: 24
+      frequency_quantile_bins: 4
+      chirp_mass_quantile_bins: 3
+      shrinkage_count: 200
+      outside_domain: zero
+selection:
+  enabled: true
+  random_seed: 24681357
+  injection_pool_path: /path/to/pku-workspace/gw_warp_outputs/selection/injection_pool.parquet
+  proposal: case_specific_prior_predictive_defensive_mixture
+  proposal_mixture:
+    components: 64
+    defensive_components: 8
+    anchor_seed_offset: 424242
+    density_chunk_size: 250000
+  integration:
+    method: parent_stratified_digitally_shifted_sobol
+    # Resource-limited staged design: 128 nodes in each of 24 independent
+    # shifts.  The nested half-design therefore contains 1536 total nodes.
+    nodes_per_parent: 3072
+    scrambles: 24
+    seed_offset: 31415
+  pool_storage:
+    enabled: true
+    format: partitioned_parquet_dataset
+    parent_shards: 64
+    max_concurrent_shards: 32
+    parents_per_part: 256
+    summary_only: true
+    audit_modulus: 4096
+    audit_remainder: 0
+  validation:
+    strict: true
+    parameter_design: pilot_evidence_posterior_support
+    parameter_points: 64
+    parameter_seed_offset: 161803
+    # Re-audit the promoted 4096-point grid against 2048 points. Node/time and
+    # RQMC errors are propagated through the event-only pilot posterior before
+    # they are gated as pairwise log-evidence shifts. The old worst arbitrary
+    # cross-support-point difference is retained only as a diagnostic.
+    coarse_time_samples: 2048
+    max_loglike_error: 0.2
+    max_rqmc_loglike_error: 0.23
+    # Compare the two staggered 32-point posterior quadratures with the combined
+    # 64-point rule, and reject a pilot posterior with inadequate overlap after
+    # applying the selection correction.
+    max_support_logevidence_error: 0.1
+    min_selection_reweighted_ess_fraction: 0.25
+    pilot_use_selection: false
+    pilot_sampler:
+      nlive: 800
+      dlogz: 0.2
+      maxcall: null
+    resolution_audits:
+      node_doubling:
+        enabled: true
+      time_grid:
+        enabled: true
+  rebuild: false
+  smooth_detection:
+    enabled: false
+  information_quality:
+    enabled: true
+    estimator: exact_fisher
+    detector_set: Network
+    fdot_significance_min: 3.0
+    # Define the well-localized 3-D tomography subset, not all detected DWDs.
+    # The identical requirement is built into the selection normalization.
+    fractional_distance_error_max: 0.3
+    require_unclipped_fisher: true
+    require_step_convergence: true
+  compute_pool_if_missing: true
+nested_sampling:
+  enabled: true
+  sampler: dynesty
+  # Resource-limited first production pass; tighten only if the resulting
+  # posterior or evidence stability requires it.
+  nlive: 800
+  dlogz: 0.2
+  sample: rwalk
+  bound: multi
+  checkpoint_every_seconds: 600
+  resume_from_checkpoint: true
+  skip_completed_models: true
+  models:
+  - flat
+  - matched_flare_only
+  - matched_warp_only
+  - matched_static_warp_flare
+  model_priors:
+    outer_warp_reference_radius_kpc: 20.0
+    outer_warp_amplitude_min_kpc: 0.0
+    outer_warp_amplitude_max_kpc: 8.0
+    native_reference_radius_kpc: 8.178
+    native_amplitude_scale_radius_kpc: 8.178
+    native_A0_max_kpc: 8.0
+    native_Rw_min_kpc: 4.0
+    native_Rw_max_kpc: 12.0
+    native_beta_min: 0.2
+    native_beta_max: 3.5
+    native_twist_max_rad_per_kpc: 0.3490658503988659
+    native_h0_min_kpc: 0.03
+    native_h0_max_kpc: 5.0
+    native_Rf_min_kpc: 1.0
+    native_Rf_max_kpc: 40.0
+  parallel:
+    enabled: true
+    workers: 64
+    queue_size: 64
+    fallback_to_serial: false
+  likelihood_cache:
+    enabled: true
+    rebuild: false
+    alpha_chunk_size: 1000000
+    coordinate_source_chunk_size: 128
+    default_sigma_Z_kpc: 0.2
+  maxcall: null
+  run_prior_sensitivity: false
+paper:
+  make_supplement: true
+  article_mode: Resolved-source warp and effective vertical-structure inference
+  title: Gravitational-wave tomography of the Galactic compact-binary warp
+  main_question: Can a future space-GW network recover the compact-binary warp and constrain its effective vertical structure?
+  main_display_items: 3
+  foreground_role: qualitative discussion only; no foreground likelihood or figure
+  require_native_recovery: true
+  native_analysis_dir: /path/to/pku-workspace/gw_warp_outputs/native/lisa_f3/native_analysis
+  output_format: pdf
+  make_main: true
+  output_directories:
+  - Main
+  - ExtendedData
+  - Supplement
+  - Tables
+  - SourceData
+  posterior_recovery_model: matched_static_warp_flare
+  recovery:
+    # Main reconstruction claims stop 1.1 kpc inside the latent R<16 boundary.
+    # Curves at and beyond 14.9 kpc are displayed only as limited-support,
+    # model-dependent extrapolation.
+    # This is a configured reporting upper bound, not an inferred detection
+    # horizon or a guarantee of uniform sampling in every interior radial bin. Sectors contribute when they contain at least eight
+    # quality-selected sources. The hierarchical fit domain is unchanged.
+    support_boundary_kpc: 14.9
+    R_edges_kpc: [7.4, 8.9, 10.4, 11.9, 13.4, 14.9, 16.0]
+    network_gain_R_edges_kpc: [0, 4, 6, 8, 10, 12, 15, 16]
+    # Descriptive coverage only; these settings do not reject radial bins.
+    phi_bins: 12
+    min_count_cell: 8
+observed_disk_dwd_systems:
+  input_csv: ./data/galactic_disk_dwd_systems.csv
+  overlay_in_paper_figures: true
+  draw_labels: false
+native_recovery:
+  model: native_twisted_warp_flare
+  reference_radius_kpc: 8.178
+  amplitude_scale_radius_kpc: 8.178
+  truth_radial_bins_kpc: [7.4, 8.9, 10.4, 11.9, 13.4, 14.9, 16.0]
+  minimum_bin_count: 50
+  use_stellar_age: false
+  analysis_context:
+    # The final native figure separates robust descriptive MAD scales from the
+    # selection-conditioned, age-marginalized single-sech2 likelihood scale.
+    # A provisional plot may still be generated before these analysis-only
+    # diagnostics exist, but paper assembly accepts only the complete context.
+    require_diagnostics_for_publication: true
+    phase_amplitude_min_kpc: 0.15
+  flare_diagnostic:
+    # Analysis-only decomposition of the native flare mismatch. It reuses the
+    # completed formal payload and nested samples; no Fisher, selection, or
+    # nested product is rebuilt. Parallel workers evaluate exact formal alpha
+    # on independent h0/Rf grid points.
+    profile_grid_points: 41
+    coordinate_mode_maxiter: 24
+    # Alternate log(h0) and log(Rf) until both coordinates are stationary.
+    # This prevents a stale h0 from a single h0-then-Rf optimisation sweep.
+    # The established full/event/selection modes converge within 14 sweeps.
+    # Stronger inner/outer h0-Rf correlations switch after 16 sweeps to a
+    # bounded two-dimensional refinement rather than wasting repeated scans.
+    coordinate_mode_max_sweeps: 16
+    coordinate_mode_log_tolerance: 1.0e-3
+    coordinate_scalar_xatol: 5.0e-4
+    # Decompose the inner-dominated formal domain from the outer-disk interval
+    # used by the descriptive morphology curve.
+    radial_split_kpc: 7.4
+    joint_8d_optimisation:
+      # Multi-start deterministic full-parent and outer-parent modes in
+      # unit-prior coordinates. These are analysis-only and do not evaluate
+      # selection alpha.
+      maxiter: 240
+      xtol: 2.0e-4
+      ftol: 1.0e-9
+    binwise_sech2:
+      # In each existing radial bin, distinguish the robust MAD scale from
+      # the unbinned sech^2 likelihood scale, first at the local OLS warp and
+      # then after jointly refitting z0 and the two local m=1 coefficients.
+      # These deliberately wide bounds are diagnostic safeguards, not formal
+      # population-prior bounds.
+      enabled: true
+      height_bounds_kpc: [0.01, 50.0]
+      coefficient_abs_max_kpc: 50.0
+      maxiter: 500
+    residual_tail:
+      # Standalone low-cost continuation. Standardize residuals with the
+      # converged joint local sech^2 modes and compare their empirical
+      # survival/CDF with P(|u|>x)=1-tanh(x). This reads the v5 products and
+      # does not rerun exact-alpha profiles, selection, or nested sampling.
+      enabled: true
+      curve_max_standardized_absolute_residual: 4.0
+      curve_points: 121
+      tail_thresholds: [1.0, 2.0, 3.0, 4.0]
+      absolute_residual_quantiles: [0.9, 0.95, 0.99]
+    workers: 8
+    delta_loglike_floor: -20.0
+  vertical_mixture_diagnostic:
+    # Low-cost geometric-component identifiability test. It fixes the existing
+    # local binwise warp, reuses the native catalogue and compares a single
+    # sech2 law with two ordered sech2 components and a continuous-tail
+    # Student-t alternative. It never evaluates selection alpha or nested
+    # sampling and must not be interpreted as a GW-only stellar-age estimate.
+    enabled: true
+    cross_validation_folds: 5
+    workers: 8
+    random_seed: 29471
+    curve_max_standardized_residual: 6.0
+    curve_points: 181
+    exploratory_thresholds:
+      # These thresholds authorize only a later selected-likelihood feasibility
+      # test; they are not publication or parameter-recovery gates.
+      min_cv_gain_per_source: 0.005
+      min_scale_ratio: 1.5
+      min_component_fraction: 0.05
+      min_decisive_membership_fraction: 0.20
+  age_provenance_diagnostic:
+    # Simulation-truth provenance audit only. Stellar age remains absent from
+    # the Fisher coordinates and formal native likelihood. This continuation
+    # reuses the completed local-warp and vertical-mixture products and never
+    # reruns Fisher, selection, pilot, or nested sampling.
+    enabled: true
+    age_quantiles: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+    cross_validation_folds: 5
+    minimum_sources_per_age_bin: 80
+    minimum_sources_per_warp_bin: 60
+    workers: 8
+    random_seed: 41903
+    descriptive_thresholds:
+      # These classify the provenance summary only; none is a publication gate.
+      min_abs_spearman_rho: 0.10
+      max_spearman_pvalue: 0.01
+      min_tail_attenuation_fraction: 0.25
+      min_warp_cv_gain_per_source: 0.001
